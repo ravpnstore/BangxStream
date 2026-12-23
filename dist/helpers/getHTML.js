@@ -7,7 +7,7 @@ export default async function getHTML(baseUrl, pathname, ref, sanitize = false) 
         "User-Agent": userAgent,
     };
     if (ref) {
-        headers.Refferer = ref.startsWith("http") ? ref : new URL(ref, baseUrl).toString();
+        headers.Referer = ref.startsWith("http") ? ref : new URL(ref, baseUrl).toString();
     }
     const response = await fetch(url, { headers, redirect: "manual" });
     if (!response.ok) {
